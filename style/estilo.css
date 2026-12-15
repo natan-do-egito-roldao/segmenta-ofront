@@ -128,25 +128,24 @@ body {
 
 html, body{
     margin: 0;
-    width: 100dvw;
-    height: 100dvh;
-    
+    width: 100%;
+    min-height: 100dvh;
+    height: auto;
 }
 
 body{
     animation: fadeInPage 1.2s ease;
-    margin: 10px;
-    margin:0;
-    min-height:100vh;
-    overflow-x:hidden;
-    box-sizing:border-box;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background: radial-gradient(circle at top left,#0d1247,#191d27 50%);
-    /* rounded, comfortable font from Google Fonts */
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    background: radial-gradient(circle at 20% 20%, #141a5c, #0d1247 45%, #191d27 100%);
+    background-attachment: fixed;
     font-family: 'Roboto Slab', serif;
-    color:#fff;
+    color: #fff;
     padding-left: 4vw;
     padding-right: 4vw;
 }
@@ -155,7 +154,9 @@ body{
     display: flex;
     flex-direction: column;
     min-height: 100vh;
-    width: 100vw;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
     opacity: 1;
     transform: translateY(0);
     transition: opacity 0.6s ease, transform 0.6s ease;
@@ -220,54 +221,61 @@ body{
 }
 
 .downPoints{
-    display: flex;
-    flex-direction: row;
-    align-self: center;
-    margin-top: 2vh;
-    gap: 4vw;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 920px;
+    margin: 24px auto 0;
+    gap: 24px;
 }
 
 .why{
     display: flex;
     flex-direction: column;
-    gap: 2vh;
+    gap: 14px;
     text-align: center;
-    width: 40vw;
-    height: 25vh;
+    width: 100%;
+    min-height: 240px;
+    height: auto;
     border-style: solid;
-    border-width: 0.2vh;
-    border-color: #363c53;
-    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.1);
+    border-radius: 14px;
     align-items: center;
-    padding: 2vh;
-    padding-top: 4vh;
-    box-shadow: 0 15px 35px rgb(32, 33, 58);
-    transition: 0.5s;
+    padding: 28px 24px;
+    box-shadow: 0 15px 35px rgba(10, 14, 38, 0.45);
+    transition: all 0.4s ease;
     justify-content: flex-start;
-    
 }
 
 .why:hover{
-    transform: translateY(-5px);
-    box-shadow: 0 20px 45px rgba(0,0,0,0.25);
+    transform: translateY(-6px);
+    border-color: #c3a465;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
 }
 
 .imgWhy{
-    display: flex;
-    margin-top: 1vw;
-    width: 10vw;
-    height: auto;
+    display: block;
+    width: 56px;
+    height: 56px;
     object-fit: contain;
     margin: 0;
 }
 
 .textWhy{
-    font-size: 2.7vw;
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.35;
+    color: #ffffff;
     margin: 0;
 }
 
 .textWhy2{
-    font-size: 2vw;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
     margin: 0;
 }
 
@@ -602,18 +610,18 @@ input:-webkit-autofill{
     /* CARDS */
 
     .downPoints{
-        gap: 40px;
-        margin-top: 40px;
+        gap: 32px;
+        margin-top: 32px;
     }
 
     .why{
-        width: 320px;
-        height: 260px;
-        padding: 30px;
+        min-height: 255px;
+        padding: 32px 28px;
     }
 
     .imgWhy{
         width: 60px;
+        height: 60px;
     }
 
     .textWhy{
@@ -621,7 +629,7 @@ input:-webkit-autofill{
     }
 
     .textWhy2{
-        font-size: 16px;
+        font-size: 15px;
     }
 
     /* BOTÃO */
@@ -646,4 +654,484 @@ input:-webkit-autofill{
         padding: 16px 20px !important;
     }
 
+}
+
+/* ========================= */
+/* LAYOUT INSTITUCIONAL & HEADER */
+/* ========================= */
+
+.institutional-header {
+    width: 100%;
+    height: auto;
+    padding: 24px 0 16px;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+}
+
+.brand-link:hover {
+    color: #c3a465;
+}
+
+.institutional-header .logoImg {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+.institutional-header .textLogo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+.top-nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.95rem;
+}
+
+.top-nav a {
+    color: rgba(255, 255, 255, 0.85);
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.top-nav a:hover {
+    color: #c3a465;
+}
+
+.main-content {
+    flex: 1;
+    width: 100%;
+}
+
+.hero-badge {
+    display: inline-block;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #e4cc92;
+    background: rgba(195, 164, 101, 0.14);
+    border: 1px solid rgba(195, 164, 101, 0.35);
+    border-radius: 999px;
+    padding: 6px 16px;
+    margin-bottom: 18px;
+}
+
+.institutional-page .hero {
+    margin-top: 48px;
+    margin-bottom: 24px;
+    padding: 0 8px;
+}
+
+.institutional-page .hero-title {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    margin-bottom: 14px;
+}
+
+.institutional-page .hero-subtitle {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: clamp(1rem, 1.8vw, 1.18rem);
+    line-height: 1.65;
+    max-width: 740px;
+    margin: 0 auto;
+    color: rgba(255, 255, 255, 0.85);
+    opacity: 1;
+}
+
+.section-heading {
+    text-align: center;
+    font-size: clamp(1.35rem, 2.6vw, 1.85rem);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 36px 0 12px;
+}
+
+.solutions-section {
+    margin-top: 12px;
+}
+
+.institutional-page .mybtn {
+    margin-top: 40px;
+    margin-bottom: 16px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.about-section {
+    margin-top: 56px;
+}
+
+.about-card {
+    max-width: 920px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.045);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 36px 32px;
+}
+
+.about-card .section-heading {
+    margin-top: 0;
+    margin-bottom: 18px;
+}
+
+.about-text {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.98rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.86);
+    margin-bottom: 14px;
+    text-align: left;
+}
+
+.compliance-pillars {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.pillar-item {
+    background: rgba(13, 18, 71, 0.45);
+    border: 1px solid rgba(195, 164, 101, 0.25);
+    border-radius: 12px;
+    padding: 18px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.pillar-item strong {
+    display: block;
+    color: #e4cc92;
+    font-size: 0.95rem;
+    margin-bottom: 6px;
+}
+
+.pillar-item span {
+    display: block;
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.contact-strip {
+    max-width: 920px;
+    margin: 48px auto 0;
+    text-align: center;
+    padding: 32px 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+}
+
+.contact-strip .section-heading {
+    margin-top: 0;
+}
+
+.contact-lead {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.82);
+    margin-bottom: 20px;
+}
+
+.contact-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.contact-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #ffffff;
+    text-decoration: none;
+    background: rgba(195, 164, 101, 0.16);
+    border: 1px solid rgba(195, 164, 101, 0.55);
+    transition: all 0.25s ease;
+}
+
+.contact-pill:hover {
+    background: #c3a465;
+    color: #0d1247;
+    transform: translateY(-2px);
+}
+
+/* ========================= */
+/* RODAPÉ INSTITUCIONAL */
+/* ========================= */
+
+.site-footer {
+    width: 100%;
+    margin-top: 64px;
+    padding: 36px 0 28px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.9rem;
+    line-height: 1.65;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+    align-items: start;
+}
+
+.footer-company p {
+    margin: 0 0 6px;
+}
+
+.footer-brand {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.05rem;
+    color: #e4cc92;
+    margin-bottom: 10px !important;
+}
+
+.footer-company a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: rgba(195, 164, 101, 0.65);
+    text-underline-offset: 3px;
+}
+
+.footer-company a:hover {
+    color: #e4cc92;
+}
+
+.footer-legal-title {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #e4cc92;
+    margin: 0 0 12px;
+}
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 255, 255, 0.9);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #e4cc92;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: center;
+    font-size: 0.84rem;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+/* ========================= */
+/* PÁGINAS LEGAIS (LGPD / META) */
+/* ========================= */
+
+.legal-main {
+    width: 100%;
+    max-width: 900px;
+    margin: 36px auto 0;
+    flex: 1;
+}
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #e4cc92;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.back-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+.legal-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 40px 36px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    color: rgba(255, 255, 255, 0.9);
+    line-height: 1.75;
+    font-size: 0.97rem;
+}
+
+.legal-card h1 {
+    font-family: 'Roboto Slab', serif;
+    font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+    font-weight: 700;
+    margin: 0 0 10px;
+    background: linear-gradient(90deg, #ffffff, #e4cc92);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.legal-meta {
+    font-size: 0.88rem;
+    color: rgba(255, 255, 255, 0.68);
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.legal-card h2 {
+    font-family: 'Roboto Slab', serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #e4cc92;
+    margin: 28px 0 12px;
+}
+
+.legal-card p {
+    margin: 0 0 14px;
+}
+
+.legal-card ul,
+.legal-card ol {
+    margin: 0 0 16px;
+    padding-left: 22px;
+}
+
+.legal-card li {
+    margin-bottom: 8px;
+}
+
+.legal-card a {
+    color: #e4cc92;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.legal-card a:hover {
+    color: #ffffff;
+}
+
+.legal-highlight {
+    background: rgba(195, 164, 101, 0.11);
+    border-left: 4px solid #c3a465;
+    border-radius: 8px;
+    padding: 18px 20px;
+    margin: 20px 0;
+}
+
+.legal-highlight p:last-child {
+    margin-bottom: 0;
+}
+
+.legal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.legal-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.94rem;
+    text-decoration: none !important;
+    transition: all 0.25s ease;
+}
+
+.legal-btn-primary {
+    background: #c3a465;
+    color: #0d1247 !important;
+}
+
+.legal-btn-primary:hover {
+    background: #d8ba7c;
+    transform: translateY(-2px);
+}
+
+.legal-btn-secondary {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff !important;
+    border: 1px solid rgba(195, 164, 101, 0.5);
+}
+
+.legal-btn-secondary:hover {
+    background: rgba(195, 164, 101, 0.2);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .downPoints {
+        grid-template-columns: 1fr;
+    }
+
+    .compliance-pillars {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .about-card,
+    .legal-card {
+        padding: 26px 20px;
+    }
+
+    .institutional-header {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .top-nav {
+        justify-content: center;
+        gap: 14px;
+    }
 }
